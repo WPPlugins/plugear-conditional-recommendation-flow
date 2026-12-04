@@ -1,0 +1,201 @@
+/**
+ * Plugear Conditional Recommendation Flow - "Upgrade to Pro" page
+ *
+ * Loaded on that page only. The analytics preview copies the look of the Pro edition's
+ * analytics box (hero cards and charts) with every figure blurred.
+ */
+
+.mqs-upsell {
+	--mqs-accent: #6366f1;
+	--mqs-surface: #ffffff;
+	--mqs-surface-alt: #f8fafc;
+	--mqs-border: #e2e8f0;
+	--mqs-text: #0f172a;
+	--mqs-text-secondary: #64748b;
+	--mqs-text-muted: #94a3b8;
+	--mqs-radius: 8px;
+	--mqs-radius-lg: 12px;
+
+	max-width: 1100px;
+	color: var(--mqs-text);
+}
+
+.mqs-upsell__intro {
+	margin: 16px 0 20px;
+}
+
+.mqs-upsell__title {
+	margin: 0 0 8px;
+	font-size: 20px;
+	line-height: 1.4;
+}
+
+.mqs-upsell__lead {
+	max-width: 760px;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--mqs-text-secondary);
+}
+
+/* Preview of the Pro analytics box. */
+.mqs-upsell-preview {
+	margin: 0 0 24px;
+}
+
+.mqs-upsell-preview__frame {
+	overflow: hidden;
+	background: var(--mqs-surface);
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	user-select: none;
+	pointer-events: none;
+}
+
+.mqs-upsell-preview__box-title {
+	padding: 10px 12px;
+	font-size: 14px;
+	font-weight: 600;
+	border-bottom: 1px solid #c3c4c7;
+}
+
+.mqs-upsell-preview__body {
+	padding: 16px;
+}
+
+.mqs-upsell-preview__cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 20px;
+}
+
+.mqs-upsell-preview__card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px 18px;
+	background: var(--mqs-surface-alt);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+}
+
+.mqs-upsell-preview__card--accent {
+	background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+	border-color: transparent;
+	color: #fff;
+}
+
+.mqs-upsell-preview__label {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: var(--mqs-text-muted);
+}
+
+.mqs-upsell-preview__card--accent .mqs-upsell-preview__label {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.mqs-upsell-preview__value {
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.mqs-upsell-preview__charts {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 16px;
+}
+
+.mqs-upsell-preview__chart {
+	padding: 16px 18px;
+	background: var(--mqs-surface);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+}
+
+.mqs-upsell-preview__chart-title {
+	display: block;
+	margin-bottom: 12px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.mqs-upsell-preview__bars {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mqs-upsell-preview__bar-row {
+	display: grid;
+	grid-template-columns: 72px 1fr;
+	align-items: center;
+	gap: 10px;
+}
+
+.mqs-upsell-preview__bar-label {
+	font-size: 12px;
+	color: var(--mqs-text-secondary);
+	text-align: right;
+}
+
+.mqs-upsell-preview__bar {
+	display: block;
+	height: 16px;
+	background: #6a93c6;
+	border-radius: 3px;
+}
+
+.mqs-upsell-preview__line {
+	display: block;
+	width: 100%;
+	height: 160px;
+	color: #d63638;
+}
+
+/* The mask: figures and labels that would carry data are blurred. */
+.mqs-upsell-mask {
+	filter: blur(6px);
+}
+
+.mqs-upsell-preview__caption {
+	margin-top: 8px;
+	font-size: 12px;
+	color: var(--mqs-text-secondary);
+}
+
+.mqs-upsell__features h2 {
+	font-size: 16px;
+}
+
+.mqs-upsell__features ul {
+	max-width: 760px;
+	margin: 0 0 20px 1.5em;
+	list-style: disc;
+}
+
+.mqs-upsell__features li {
+	margin-bottom: 6px;
+	line-height: 1.6;
+}
+
+.mqs-upsell__actions {
+	margin: 0 0 24px;
+}
+
+@media screen and (max-width: 782px) {
+	.mqs-upsell-preview__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mqs-upsell-preview__charts {
+		grid-template-columns: 1fr;
+	}
+
+	.mqs-upsell-preview__value {
+		font-size: 22px;
+	}
+}

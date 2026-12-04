@@ -1,0 +1,13 @@
+{
+  "name": "plugear-conditional-recommendation-flow",
+  "private": true,
+  "description": "Builds the block editor script of Plugear Conditional Recommendation Flow from block/src into block/build.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build --webpack-src-dir=block/src --output-path=block/build",
+    "start": "wp-scripts start --webpack-src-dir=block/src --output-path=block/build"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  }
+}

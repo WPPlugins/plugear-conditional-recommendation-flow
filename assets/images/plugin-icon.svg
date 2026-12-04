@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Background rounded square -->
+  <rect x="8" y="8" width="240" height="240" rx="48" ry="48" fill="#0d9488"/>
+
+  <!-- Clipboard body -->
+  <rect x="56" y="52" width="144" height="168" rx="12" ry="12" fill="#ffffff" opacity="0.95"/>
+
+  <!-- Clipboard clip -->
+  <rect x="96" y="40" width="64" height="24" rx="8" ry="8" fill="#0a7a70"/>
+  <circle cx="128" cy="52" r="6" fill="#0d9488"/>
+
+  <!-- Question row 1 with branching -->
+  <circle cx="84" cy="96" r="10" fill="#6366f1"/>
+  <text x="84" y="100" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">?</text>
+  <rect x="104" y="88" width="76" height="16" rx="4" ry="4" fill="#e2e8f0"/>
+
+  <!-- Branch lines from Q1 -->
+  <line x1="84" y1="106" x2="72" y2="126" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="84" y1="106" x2="96" y2="126" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Question row 2 left branch -->
+  <circle cx="72" cy="136" r="8" fill="#0d9488" opacity="0.7"/>
+  <rect x="86" y="130" width="40" height="12" rx="3" ry="3" fill="#e2e8f0"/>
+
+  <!-- Question row 2 right branch -->
+  <circle cx="72" cy="160" r="8" fill="#0d9488" opacity="0.7"/>
+  <rect x="86" y="154" width="56" height="12" rx="3" ry="3" fill="#e2e8f0"/>
+
+  <!-- Checkmark result row -->
+  <circle cx="84" cy="190" r="10" fill="#6366f1"/>
+  <polyline points="79,190 82,194 90,186" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="182" width="68" height="16" rx="4" ry="4" fill="#6366f1" opacity="0.2"/>
+</svg>

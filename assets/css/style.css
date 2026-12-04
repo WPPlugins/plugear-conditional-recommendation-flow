@@ -1,0 +1,468 @@
+/**
+ * Plugear Conditional Recommendation Flow - Frontend Styles
+ */
+
+/* CSS Variables */
+.mqs-simulator {
+	--mqs-bg-color: #fafafa;
+	--mqs-text-color: #1e293b;
+	--mqs-button-color: #0d9488;
+	--mqs-button-text-color: #ffffff;
+	--mqs-back-button-color: #0d9488;
+	--mqs-progress-color: #0d9488;
+	--mqs-border-color: #e2e8f0;
+	--mqs-border-width: 2px;
+	--mqs-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+	--mqs-border-radius: 12px;
+	--mqs-spacing: 24px;
+	--mqs-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container */
+.mqs-simulator {
+	width: 100%;
+	background-color: var(--mqs-bg-color);
+	color: var(--mqs-text-color);
+	padding: var(--mqs-spacing);
+	border-radius: var(--mqs-border-radius);
+	border: var(--mqs-border-width) solid var(--mqs-border-color);
+	box-shadow: var(--mqs-shadow);
+	max-width: 100%;
+	margin-top: 0;
+	margin-bottom: 24px;
+}
+
+/* Theme-agnostic reset: ensure consistent sizing regardless of host theme */
+.mqs-simulator,
+.mqs-simulator *,
+.mqs-simulator *::before,
+.mqs-simulator *::after {
+	box-sizing: border-box;
+}
+
+/* Button reset: neutralize theme-level button styles that would leak in */
+.mqs-simulator button {
+	font-family: inherit;
+	font-size: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+/* Set Header (Title + Icon) */
+.mqs-set-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+.mqs-set-icon {
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--mqs-button-color);
+}
+
+.mqs-set-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.mqs-set-title {
+	font-size: 24px;
+	line-height: 1.4;
+	font-weight: 600;
+	color: var(--mqs-text-color);
+	user-select: none;
+}
+
+/* Progress Bar */
+.mqs-progress {
+	margin-bottom: var(--mqs-spacing);
+	padding-bottom: var(--mqs-spacing);
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.mqs-progress-labels {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 8px;
+}
+
+.mqs-progress-count {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mqs-text-color);
+	user-select: none;
+}
+
+.mqs-progress-percent {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mqs-progress-color);
+	user-select: none;
+}
+
+.mqs-progress-bar {
+	height: 8px;
+	background-color: rgba(0, 0, 0, 0.06);
+	border-radius: 9999px;
+	overflow: hidden;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.mqs-progress-fill {
+	position: relative;
+	height: 100%;
+	background-color: var(--mqs-progress-color);
+	background: linear-gradient(
+		90deg,
+		var(--mqs-progress-color),
+		color-mix(in srgb, var(--mqs-progress-color) 80%, white)
+	);
+	border-radius: 9999px;
+	transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	overflow: hidden;
+}
+
+.mqs-progress-fill::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.3),
+		transparent
+	);
+	animation: mqsShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes mqsShimmer {
+	0% { transform: translateX(-100%); }
+	100% { transform: translateX(100%); }
+}
+
+/* Question Step */
+.mqs-question-step {
+	display: none;
+	animation: mqsFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mqs-question-step.is-active {
+	display: block;
+}
+
+@keyframes mqsFadeIn {
+	from {
+		opacity: 0;
+		transform: translateX(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.mqs-question-title {
+	display: block;
+	font-size: 16px;
+	line-height: 1.5;
+	margin: 0 0 var(--mqs-spacing);
+	text-align: left;
+	color: var(--mqs-text-color);
+	font-weight: 600;
+	user-select: none;
+}
+
+/* Choices - Grid Layout */
+.mqs-choices {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+}
+
+.mqs-choice {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 10px 16px;
+	border: 1.5px solid rgba(0, 0, 0, 0.08);
+	border: 1.5px solid color-mix(in srgb, var(--mqs-text-color) 8%, transparent);
+	border-radius: var(--mqs-border-radius);
+	background: var(--mqs-bg-color);
+	background: color-mix(in srgb, var(--mqs-bg-color) 90%, var(--mqs-text-color) 3%);
+	cursor: pointer;
+	transition: all var(--mqs-transition);
+	text-align: center;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--mqs-text-color);
+	user-select: none;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.mqs-choice:hover {
+	border-color: rgba(13, 148, 136, 0.4);
+	border-color: color-mix(in srgb, var(--mqs-button-color) 40%, transparent);
+	background-color: rgba(13, 148, 136, 0.04);
+	background-color: color-mix(in srgb, var(--mqs-button-color) 4%, var(--mqs-bg-color));
+	transform: translateY(-1px);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mqs-choice:focus-visible {
+	outline: none;
+	border-color: var(--mqs-button-color);
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mqs-button-color) 20%, transparent);
+}
+
+.mqs-choice.is-selected {
+	border-color: var(--mqs-button-color);
+	background-color: rgba(13, 148, 136, 0.08);
+	background-color: color-mix(in srgb, var(--mqs-button-color) 8%, var(--mqs-bg-color));
+	color: var(--mqs-button-color);
+	box-shadow: 0 0 0 1px var(--mqs-button-color), 0 1px 3px rgba(0, 0, 0, 0.08);
+	font-weight: 600;
+}
+
+/* Choice Elements */
+.mqs-choice-text {
+	font-weight: 500;
+	line-height: 1.4;
+	word-break: break-word;
+}
+
+.mqs-choice.is-selected .mqs-choice-text {
+	font-weight: 600;
+}
+
+/* Navigation */
+.mqs-navigation {
+	display: flex;
+	justify-content: flex-start;
+	margin-top: var(--mqs-spacing);
+	padding-top: var(--mqs-spacing);
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.mqs-nav-button {
+	padding: 6px 12px;
+	margin: -6px -12px;
+	border: none;
+	border-radius: calc(var(--mqs-border-radius) / 2);
+	background: transparent;
+	/* 文字専用なので、薄いプリセット色のままだと低コントラストで読みにくい。
+	   各プリセットで背景と必ずコントラストする text-color 側へ寄せて可読性を担保。
+	   color-mix 非対応ブラウザは従来どおりアクセント色そのまま（フォールバック）。 */
+	color: var(--mqs-back-button-color);
+	color: color-mix(in srgb, var(--mqs-back-button-color) 20%, var(--mqs-text-color));
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+	cursor: pointer;
+	transition: all var(--mqs-transition);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	user-select: none;
+}
+
+.mqs-nav-button::before {
+	content: '\2190';
+	transition: transform var(--mqs-transition);
+}
+
+.mqs-nav-button:hover:not(:disabled) {
+	background: rgba(13, 148, 136, 0.08);
+	background: color-mix(in srgb, var(--mqs-back-button-color) 8%, transparent);
+}
+
+.mqs-nav-button:hover:not(:disabled)::before {
+	transform: translateX(-2px);
+}
+
+.mqs-nav-button:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+/* Results */
+.mqs-results {
+	margin-top: var(--mqs-spacing);
+}
+
+.mqs-results-loading {
+	text-align: center;
+	padding: 40px;
+}
+
+.mqs-spinner {
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	border: 3px solid rgba(0, 0, 0, 0.08);
+	border-top-color: var(--mqs-progress-color);
+	border-radius: 50%;
+	animation: mqsSpin 0.8s linear infinite;
+	margin-right: 12px;
+	vertical-align: middle;
+}
+
+@keyframes mqsSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.mqs-results-title {
+	font-size: 20px;
+	line-height: 1.4;
+	margin: 0 0 8px;
+	text-align: center;
+	font-weight: 700;
+	color: var(--mqs-text-color);
+	display: block;
+}
+
+.mqs-results-count {
+	text-align: center;
+	margin-bottom: var(--mqs-spacing);
+	margin-top: 0;
+	opacity: 0.7;
+}
+
+.mqs-result-items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mqs-spacing);
+	margin-bottom: var(--mqs-spacing);
+	margin-top: 0;
+	margin-left: 0;
+	margin-right: 0;
+	list-style: none;
+	padding: 0 !important;
+}
+
+.mqs-result-item {
+	background: var(--mqs-bg-color);
+	background: color-mix(in srgb, var(--mqs-bg-color) 90%, var(--mqs-text-color) 3%);
+	border-radius: var(--mqs-border-radius);
+	padding: var(--mqs-spacing);
+	border: 1px solid rgba(0, 0, 0, 0.06);
+	border: 1px solid color-mix(in srgb, var(--mqs-text-color) 6%, transparent);
+	margin: 0;
+}
+
+.mqs-result-item-title {
+	margin: 0 0 12px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.mqs-result-item-content {
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.mqs-result-item-content p:last-child {
+	margin-bottom: 0;
+}
+
+.mqs-result-item-content .wp-block-xwrite {
+	margin-top: 0;
+}
+
+.mqs-results-actions {
+	text-align: center;
+	margin-top: var(--mqs-spacing);
+}
+
+.mqs-restart-button {
+	padding: 12px 32px;
+	border: none;
+	border-radius: 9999px;
+	background: var(--mqs-button-color);
+	color: var(--mqs-button-text-color);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	transition: all var(--mqs-transition);
+	user-select: none;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.mqs-restart-button:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+	box-shadow: 0 4px 12px color-mix(in srgb, var(--mqs-button-color) 30%, transparent);
+	filter: brightness(1.05);
+}
+
+.mqs-restart-button:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.mqs-no-results {
+	text-align: center;
+	padding: 40px;
+	opacity: 0.7;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 768px) {
+	.mqs-choices {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* Responsive - Mobile */
+@media (max-width: 480px) {
+	.mqs-simulator {
+		padding: 16px;
+	}
+
+	.mqs-choices {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.mqs-question-title {
+		font-size: 14px;
+	}
+
+	.mqs-set-title {
+		font-size: 20px;
+	}
+}
+
+/* Reduced motion: respect user preference */
+@media (prefers-reduced-motion: reduce) {
+	.mqs-question-step,
+	.mqs-progress-fill,
+	.mqs-progress-fill::after,
+	.mqs-spinner,
+	.mqs-choice,
+	.mqs-nav-button,
+	.mqs-nav-button::before,
+	.mqs-restart-button {
+		animation: none !important;
+		transition: none !important;
+	}
+}

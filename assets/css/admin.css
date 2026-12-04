@@ -1,0 +1,1650 @@
+/**
+ * Plugear Conditional Recommendation Flow - Admin Styles
+ * Modern UI Design System
+ */
+
+#poststuff .inside {
+	padding: 16px;
+	margin: 0;
+}
+
+/* ==========================================================================
+   Design Tokens
+   ========================================================================== */
+
+.mqs-settings-tabs,
+.mqs-settings-page,
+.mqs-question-choices,
+.mqs-answer-matrix,
+.mqs-modal,
+.mqs-shortcode-box,
+.mqs-notice-inline,
+.mqs-result-views {
+	--mqs-accent: #6366f1;
+	--mqs-accent-hover: #4f46e5;
+	--mqs-accent-light: #eef2ff;
+	--mqs-accent-muted: #c7d2fe;
+	--mqs-danger: #ef4444;
+	--mqs-danger-hover: #dc2626;
+	--mqs-danger-light: #fef2f2;
+	--mqs-success: #22c55e;
+	--mqs-success-light: #f0fdf4;
+	--mqs-warning-light: #fffbeb;
+	--mqs-warning-border: #fde68a;
+	--mqs-surface: #ffffff;
+	--mqs-surface-alt: #f8fafc;
+	--mqs-border: #e2e8f0;
+	--mqs-border-hover: #cbd5e1;
+	--mqs-text: #0f172a;
+	--mqs-text-secondary: #64748b;
+	--mqs-text-muted: #94a3b8;
+	--mqs-radius: 8px;
+	--mqs-radius-sm: 6px;
+	--mqs-radius-lg: 12px;
+	--mqs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+	--mqs-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+	--mqs-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.05);
+	--mqs-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	font-family: var(--mqs-font);
+	color: var(--mqs-text);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.mqs-is-hidden {
+	display: none;
+}
+
+/* ==========================================================================
+   Settings Tabs (Segmented Control)
+   ========================================================================== */
+
+.mqs-tab-nav {
+	display: inline-flex;
+	gap: 4px;
+	background: var(--mqs-surface-alt);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	padding: 4px;
+	margin-bottom: 24px;
+}
+
+.mqs-tab-button {
+	padding: 8px 20px;
+	background: transparent;
+	border: none;
+	border-radius: var(--mqs-radius-sm);
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 500;
+	font-family: var(--mqs-font);
+	color: var(--mqs-text-secondary);
+	transition: all 0.15s ease;
+	white-space: nowrap;
+}
+
+.mqs-tab-button:hover {
+	color: var(--mqs-text);
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.mqs-tab-button.is-active {
+	color: var(--mqs-text);
+	background: var(--mqs-surface);
+	font-weight: 600;
+	box-shadow: var(--mqs-shadow-sm);
+}
+
+.mqs-tab-content {
+	display: none;
+}
+
+.mqs-tab-content.is-active {
+	display: block;
+}
+
+/* ==========================================================================
+   Field Layout (replaces form-table)
+   ========================================================================== */
+
+.mqs-fields {
+	display: flex;
+	flex-direction: column;
+}
+
+.mqs-field {
+	display: grid;
+	grid-template-columns: 180px 1fr;
+	gap: 16px;
+	padding: 16px 0;
+	border-bottom: 1px solid var(--mqs-border);
+	align-items: start;
+}
+
+.mqs-field:last-child {
+	border-bottom: none;
+}
+
+.mqs-field-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mqs-text);
+	padding-top: 8px;
+	line-height: 1.4;
+}
+
+.mqs-field-control {
+	min-width: 0;
+}
+
+.mqs-field-control .description {
+	margin-top: 8px;
+	color: var(--mqs-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ==========================================================================
+   Scoped Button Overrides
+   ========================================================================== */
+
+.mqs-settings-tabs .button:not(.wp-color-result),
+.mqs-settings-page .button:not(.wp-color-result),
+.mqs-question-choices .button,
+.mqs-answer-matrix .button,
+.mqs-modal .button {
+	border-radius: var(--mqs-radius-sm) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	font-family: var(--mqs-font) !important;
+	padding: 7px 16px !important;
+	border: 1px solid var(--mqs-border) !important;
+	background: var(--mqs-surface) !important;
+	color: var(--mqs-text) !important;
+	cursor: pointer;
+	transition: all 0.15s ease !important;
+	line-height: 1.5 !important;
+	height: auto !important;
+	box-shadow: var(--mqs-shadow-sm) !important;
+}
+
+.mqs-settings-tabs .button:not(.wp-color-result):hover,
+.mqs-settings-page .button:not(.wp-color-result):hover,
+.mqs-question-choices .button:hover,
+.mqs-answer-matrix .button:hover,
+.mqs-modal .button:hover {
+	background: var(--mqs-surface-alt) !important;
+	border-color: var(--mqs-border-hover) !important;
+	color: var(--mqs-text) !important;
+}
+
+.mqs-settings-tabs .button:not(.wp-color-result):focus,
+.mqs-settings-page .button:not(.wp-color-result):focus,
+.mqs-question-choices .button:focus,
+.mqs-answer-matrix .button:focus,
+.mqs-modal .button:focus {
+	border-color: var(--mqs-accent) !important;
+	box-shadow: 0 0 0 2px var(--mqs-accent-light) !important;
+	outline: 2px solid transparent !important;
+}
+
+.mqs-settings-tabs .button-primary,
+.mqs-settings-page .button-primary,
+.mqs-question-choices .button-primary,
+.mqs-modal .button-primary {
+	background: var(--mqs-accent) !important;
+	border-color: var(--mqs-accent) !important;
+	color: #fff !important;
+}
+
+.mqs-settings-tabs .button-primary:hover,
+.mqs-settings-page .button-primary:hover,
+.mqs-question-choices .button-primary:hover,
+.mqs-modal .button-primary:hover {
+	background: var(--mqs-accent-hover) !important;
+	border-color: var(--mqs-accent-hover) !important;
+	color: #fff !important;
+}
+
+.mqs-settings-tabs .button-primary:focus,
+.mqs-settings-page .button-primary:focus,
+.mqs-question-choices .button-primary:focus,
+.mqs-modal .button-primary:focus {
+	box-shadow: 0 0 0 2px var(--mqs-accent-light), inset 0 0 0 1px #fff !important;
+}
+
+.mqs-settings-tabs .button-primary:disabled,
+.mqs-settings-page .button-primary:disabled,
+.mqs-question-choices .button-primary:disabled,
+.mqs-modal .button-primary:disabled {
+	opacity: 0.5 !important;
+	cursor: default !important;
+}
+
+.mqs-modal .button-link-delete {
+	background: var(--mqs-danger) !important;
+	border-color: var(--mqs-danger) !important;
+	color: #fff !important;
+}
+
+.mqs-modal .button-link-delete:hover {
+	background: var(--mqs-danger-hover) !important;
+	border-color: var(--mqs-danger-hover) !important;
+	color: #fff !important;
+}
+
+/* ==========================================================================
+   Scoped Input Overrides
+   ========================================================================== */
+
+.mqs-settings-tabs input[type="text"],
+.mqs-settings-tabs input[type="number"],
+.mqs-settings-tabs input[type="url"],
+.mqs-settings-tabs select,
+.mqs-settings-tabs textarea,
+.mqs-settings-page input[type="text"],
+.mqs-settings-page input[type="number"],
+.mqs-settings-page input[type="url"],
+.mqs-settings-page select,
+.mqs-settings-page textarea,
+.mqs-question-choices input[type="text"],
+.mqs-answer-matrix select {
+	border: 1px solid var(--mqs-border) !important;
+	border-radius: var(--mqs-radius-sm) !important;
+	padding: 8px 12px !important;
+	font-size: 13px !important;
+	font-family: var(--mqs-font) !important;
+	color: var(--mqs-text) !important;
+	background: var(--mqs-surface) !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+	outline: none !important;
+	box-shadow: none !important;
+	line-height: 1.5 !important;
+}
+
+.mqs-settings-tabs input[type="text"]:focus,
+.mqs-settings-tabs input[type="number"]:focus,
+.mqs-settings-tabs input[type="url"]:focus,
+.mqs-settings-tabs select:focus,
+.mqs-settings-tabs textarea:focus,
+.mqs-settings-page input[type="text"]:focus,
+.mqs-settings-page input[type="number"]:focus,
+.mqs-settings-page input[type="url"]:focus,
+.mqs-settings-page select:focus,
+.mqs-settings-page textarea:focus,
+.mqs-question-choices input[type="text"]:focus,
+.mqs-answer-matrix select:focus {
+	border-color: var(--mqs-accent) !important;
+	box-shadow: 0 0 0 3px var(--mqs-accent-light) !important;
+}
+
+.mqs-settings-tabs .regular-text,
+.mqs-settings-page .regular-text {
+	width: 100%;
+	max-width: 400px;
+}
+
+.mqs-settings-tabs .mqs-input-small,
+.mqs-settings-page .mqs-input-small {
+	width: 60px !important;
+	padding: 6px 8px !important;
+}
+
+.mqs-settings-tabs input[type="checkbox"],
+.mqs-settings-page input[type="checkbox"] {
+	accent-color: var(--mqs-accent);
+}
+
+/* ==========================================================================
+   wp-color-picker Overrides
+   ========================================================================== */
+
+.mqs-settings-tabs .wp-picker-container {
+	display: inline-block;
+	vertical-align: top;
+}
+
+.mqs-settings-tabs .wp-picker-container .wp-color-result.button {
+	border-radius: var(--mqs-radius-sm) !important;
+	border: 1px solid var(--mqs-border) !important;
+	box-shadow: var(--mqs-shadow-sm) !important;
+	padding: 0 0 0 28px !important;
+}
+
+.mqs-settings-tabs .wp-picker-container .wp-color-result-text {
+	border-radius: 0 calc(var(--mqs-radius-sm) - 1px) calc(var(--mqs-radius-sm) - 1px) 0;
+	border-left-color: var(--mqs-border);
+	color: var(--mqs-text-secondary);
+	font-size: 12px;
+	font-family: var(--mqs-font);
+}
+
+.mqs-settings-tabs .wp-picker-container .wp-picker-input-wrap input[type="text"].wp-color-picker {
+	border-radius: var(--mqs-radius-sm) !important;
+	border: 1px solid var(--mqs-border) !important;
+	font-family: 'SF Mono', 'Fira Code', monospace !important;
+}
+
+.mqs-settings-tabs .wp-picker-input-wrap .button.wp-picker-clear,
+.mqs-settings-tabs .wp-picker-input-wrap .button.wp-picker-default {
+	border-radius: var(--mqs-radius-sm) !important;
+}
+
+/* ==========================================================================
+   Questions Manager
+   ========================================================================== */
+
+.mqs-questions-manager {
+	padding-top: 8px;
+}
+
+.mqs-questions-manager > .description {
+	color: var(--mqs-text-muted);
+	font-size: 13px;
+}
+
+.mqs-questions-list {
+	list-style: none;
+	margin: 16px 0;
+	padding: 0;
+}
+
+.mqs-question-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	background: var(--mqs-surface);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	margin-bottom: 8px;
+	transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.mqs-question-item:hover {
+	border-color: var(--mqs-border-hover);
+	box-shadow: var(--mqs-shadow-sm);
+}
+
+/* Override dashicons for drag handle */
+.mqs-question-handle {
+	cursor: move;
+	color: var(--mqs-text-muted);
+	transition: color 0.15s ease;
+}
+
+.mqs-question-handle.dashicons.dashicons-menu::before {
+	content: '\2801\2801';
+	font-family: var(--mqs-font);
+	font-size: 14px;
+	letter-spacing: -4px;
+	color: inherit;
+}
+
+.mqs-question-handle:hover {
+	color: var(--mqs-text-secondary);
+}
+
+.mqs-question-number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	background: var(--mqs-accent-light);
+	border-radius: 50%;
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--mqs-accent);
+	flex-shrink: 0;
+}
+
+.mqs-question-title {
+	flex: 1;
+	font-weight: 500;
+	color: var(--mqs-text);
+}
+
+.mqs-question-edit {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--mqs-text-secondary);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	padding: 5px 10px;
+	border-radius: 999px;
+	border: 1px solid var(--mqs-border);
+	background: var(--mqs-surface);
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mqs-question-edit:hover,
+.mqs-question-edit:focus {
+	background: var(--mqs-surface-alt);
+	border-color: #c3c4c7;
+	color: var(--mqs-text);
+}
+
+.mqs-question-edit:focus-visible {
+	outline: none;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.25);
+	color: #2271b1;
+}
+
+.mqs-question-edit-icon {
+	flex-shrink: 0;
+	transition: transform 0.2s ease;
+}
+
+.mqs-question-edit:hover .mqs-question-edit-icon,
+.mqs-question-edit:focus-visible .mqs-question-edit-icon {
+	transform: translate(1px, -1px);
+}
+
+.mqs-question-remove {
+	color: var(--mqs-text-muted);
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 18px;
+	padding: 4px 6px;
+	margin-left: 4px;
+	line-height: 1;
+	border-radius: 4px;
+	transition: all 0.15s ease;
+}
+
+.mqs-question-remove:hover {
+	color: var(--mqs-danger);
+	background: var(--mqs-danger-light);
+}
+
+.mqs-question-item.ui-sortable-placeholder {
+	visibility: visible !important;
+	background: var(--mqs-accent-light);
+	border: 2px dashed var(--mqs-accent-muted);
+}
+
+.mqs-add-question-wrap {
+	margin-top: 16px;
+	display: flex;
+	gap: 8px;
+}
+
+.mqs-add-question-wrap .button {
+	margin-right: 0 !important;
+}
+
+/* Temporary notice for save feedback */
+.mqs-notice {
+	padding: 10px 16px;
+	margin-bottom: 12px;
+	border-radius: var(--mqs-radius-sm);
+	font-size: 13px;
+}
+
+.mqs-notice-success {
+	background: var(--mqs-success-light);
+	border: 1px solid #bbf7d0;
+	color: #166534;
+}
+
+.mqs-notice-error {
+	background: var(--mqs-danger-light);
+	border: 1px solid #fecaca;
+	color: #991b1b;
+}
+
+/* ==========================================================================
+   Border Options & Grid Columns
+   ========================================================================== */
+
+.mqs-border-options {
+	margin-top: 12px;
+}
+
+.mqs-border-option-field {
+	margin-bottom: 10px;
+}
+
+.mqs-border-option-field label,
+.mqs-border-options > div > label {
+	display: inline-block;
+	margin-bottom: 4px;
+	color: var(--mqs-text-secondary);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.mqs-grid-columns {
+	display: flex;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+
+.mqs-grid-columns > div {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mqs-grid-columns label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--mqs-text-secondary);
+}
+
+/* ==========================================================================
+   Inline Notice
+   ========================================================================== */
+
+.mqs-notice-inline {
+	margin: 16px 0 16px 0 !important;
+	border: 1px solid var(--mqs-warning-border) !important;
+	border-left: 4px solid #f59e0b !important;
+	background: var(--mqs-warning-light) !important;
+	border-radius: var(--mqs-radius-sm) !important;
+	box-shadow: none !important;
+	font-family: var(--mqs-font);
+	padding: 8px 12px !important;
+}
+
+.mqs-notice-inline p {
+	color: #92400e;
+	font-size: 13px;
+	margin: 0;
+	line-height: 1.6;
+}
+
+/* ==========================================================================
+   Shortcode Box
+   ========================================================================== */
+
+.mqs-shortcode-box {
+	display: flex;
+	flex-direction: column;
+}
+
+.mqs-shortcode-group {
+	display: flex;
+	align-items: stretch;
+	background: var(--mqs-surface);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	overflow: hidden;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mqs-shortcode-group:hover {
+	border-color: var(--mqs-border-hover);
+}
+
+.mqs-shortcode-group:focus-within {
+	border-color: var(--mqs-accent);
+	box-shadow: 0 0 0 3px var(--mqs-accent-light);
+}
+
+.mqs-shortcode-input {
+	flex: 1;
+	min-width: 0;
+	font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	padding: 10px 12px !important;
+	color: var(--mqs-text) !important;
+	font-size: 13px !important;
+	box-shadow: none !important;
+	outline: none !important;
+	margin: 0 !important;
+}
+
+.mqs-shortcode-input:focus {
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+.mqs-copy-shortcode {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 14px;
+	border: none;
+	border-left: 1px solid var(--mqs-border);
+	background: var(--mqs-surface-alt);
+	color: var(--mqs-text-secondary);
+	font-family: var(--mqs-font);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mqs-copy-shortcode::before {
+	content: "\f481"; /* dashicons-clipboard */
+	font-family: dashicons;
+	font-size: 16px;
+	line-height: 1;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.mqs-copy-shortcode:hover {
+	background: var(--mqs-accent-light);
+	color: var(--mqs-accent-hover);
+}
+
+.mqs-copy-shortcode:focus-visible {
+	outline: 2px solid var(--mqs-accent);
+	outline-offset: -2px;
+}
+
+.mqs-copy-shortcode.is-copied {
+	background: var(--mqs-success-light);
+	color: #15803d;
+}
+
+.mqs-copy-shortcode.is-copied::before {
+	content: "\f147"; /* dashicons-yes (check) */
+}
+
+.mqs-shortcode-box .description {
+	margin: 8px 0 0;
+	color: var(--mqs-text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ==========================================================================
+   Choice Items
+   ========================================================================== */
+
+.mqs-question-choices {
+	padding: 8px 0;
+}
+
+.mqs-choices-list {
+	margin-bottom: 16px;
+}
+
+.mqs-choice-item {
+	background: var(--mqs-surface);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	margin-bottom: 12px;
+	overflow: hidden;
+	transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.mqs-choice-item:hover {
+	border-color: var(--mqs-border-hover);
+	box-shadow: var(--mqs-shadow-sm);
+}
+
+.mqs-choice-header {
+	display: flex;
+	align-items: center;
+	padding: 10px 14px;
+	background: var(--mqs-surface-alt);
+	border-bottom: 1px solid var(--mqs-border);
+}
+
+.mqs-choice-handle {
+	cursor: move;
+	color: var(--mqs-text-muted);
+	margin-right: 10px;
+	display: inline-flex;
+	align-items: center;
+	transition: color 0.15s ease;
+}
+
+.mqs-choice-handle:hover {
+	color: var(--mqs-text-secondary);
+}
+
+.mqs-choice-handle svg {
+	width: 16px;
+	height: 16px;
+}
+
+.mqs-choice-number {
+	flex: 1;
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--mqs-text);
+}
+
+.mqs-remove-choice {
+	color: var(--mqs-text-muted);
+	padding: 4px;
+	border: none;
+	background: none;
+	cursor: pointer;
+	border-radius: 4px;
+	display: inline-flex;
+	align-items: center;
+	transition: all 0.15s ease;
+}
+
+.mqs-remove-choice:hover {
+	color: var(--mqs-danger);
+	background: var(--mqs-danger-light);
+}
+
+.mqs-remove-choice svg {
+	width: 16px;
+	height: 16px;
+}
+
+.mqs-choice-fields {
+	padding: 14px;
+	display: grid;
+	gap: 12px;
+}
+
+.mqs-choice-field label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 500;
+	color: var(--mqs-text);
+	font-size: 13px;
+}
+
+.mqs-choices-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.mqs-choices-actions .description {
+	color: var(--mqs-text-muted);
+	font-size: 12px;
+}
+
+.mqs-choices-actions .mqs-icon-inline {
+	display: inline-flex;
+	align-items: center;
+	margin-right: 6px;
+	vertical-align: middle;
+}
+
+.mqs-choices-actions .mqs-icon-inline svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* Choice item sortable placeholder */
+.mqs-choice-item.ui-sortable-placeholder {
+	visibility: visible !important;
+	background: var(--mqs-accent-light);
+	border: 2px dashed var(--mqs-accent-muted);
+}
+
+/* ==========================================================================
+   Answer Matrix
+   ========================================================================== */
+
+.mqs-answer-matrix {
+	padding: 8px 0;
+}
+
+.mqs-question-set-selector {
+	margin-bottom: 20px;
+}
+
+.mqs-question-set-selector label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: var(--mqs-text);
+	font-size: 13px;
+}
+
+.mqs-matrix-container {
+	margin-top: 16px;
+}
+
+.mqs-matrix-table {
+	border-collapse: collapse;
+	width: 100%;
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	overflow: hidden;
+}
+
+.mqs-matrix-table th,
+.mqs-matrix-table td {
+	padding: 14px;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--mqs-border);
+}
+
+.mqs-matrix-table th {
+	background: var(--mqs-surface-alt);
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--mqs-text);
+}
+
+.mqs-matrix-table td {
+	font-size: 13px;
+}
+
+.mqs-question-col {
+	width: 200px;
+}
+
+.mqs-choice-checkboxes {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mqs-choice-checkbox {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	font-size: 13px;
+}
+
+.mqs-choice-checkbox input[type="checkbox"] {
+	margin: 0;
+	accent-color: var(--mqs-accent);
+}
+
+.mqs-no-questions,
+.mqs-select-set-message {
+	padding: 24px;
+	text-align: center;
+	color: var(--mqs-text-muted);
+	background: var(--mqs-surface-alt);
+	border-radius: var(--mqs-radius);
+	border: 1px dashed var(--mqs-border);
+	font-size: 13px;
+}
+
+/* ==========================================================================
+   Modal
+   ========================================================================== */
+
+.mqs-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--mqs-font);
+}
+
+.mqs-modal.mqs-is-hidden {
+	display: none;
+}
+
+.mqs-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(15, 23, 42, 0.4);
+	backdrop-filter: blur(4px);
+}
+
+.mqs-modal-content {
+	position: relative;
+	background: var(--mqs-surface);
+	border-radius: var(--mqs-radius-lg);
+	box-shadow: var(--mqs-shadow-lg);
+	width: 90%;
+	max-width: 600px;
+	max-height: 80vh;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--mqs-border);
+	overflow: hidden;
+}
+
+.mqs-modal-small .mqs-modal-content {
+	max-width: 420px;
+}
+
+.mqs-modal-small .mqs-modal-body {
+	text-align: center;
+	padding: 32px 24px;
+}
+
+.mqs-modal-small .mqs-modal-body p {
+	font-size: 14px;
+	color: var(--mqs-text);
+	margin: 0;
+}
+
+.mqs-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 20px 24px;
+	border-bottom: 1px solid var(--mqs-border);
+}
+
+.mqs-modal-header h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--mqs-text);
+}
+
+.mqs-modal-close {
+	background: none;
+	border: none;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--mqs-text-muted);
+	padding: 0;
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--mqs-radius-sm);
+	transition: all 0.15s ease;
+}
+
+.mqs-modal-close:hover {
+	background: var(--mqs-surface-alt);
+	color: var(--mqs-text);
+}
+
+.mqs-modal-body {
+	padding: 20px 24px;
+	overflow-y: auto;
+	flex: 1;
+}
+
+.mqs-modal-loading {
+	text-align: center;
+	padding: 48px;
+	color: var(--mqs-text-muted);
+	font-size: 14px;
+}
+
+.mqs-modal-empty {
+	text-align: center;
+	padding: 48px;
+	color: var(--mqs-text-muted);
+	background: var(--mqs-surface-alt);
+	border-radius: var(--mqs-radius);
+	border: 1px dashed var(--mqs-border);
+	margin: 0;
+	font-size: 14px;
+}
+
+.mqs-modal-questions-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mqs-modal-question-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	background: var(--mqs-surface);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.mqs-modal-question-item:hover {
+	border-color: var(--mqs-accent);
+	background: var(--mqs-accent-light);
+}
+
+.mqs-modal-question-item.is-added {
+	background: var(--mqs-surface-alt);
+	cursor: default;
+	opacity: 0.6;
+}
+
+.mqs-modal-question-item.is-added:hover {
+	border-color: var(--mqs-border);
+	background: var(--mqs-surface-alt);
+}
+
+.mqs-modal-question-item input[type="checkbox"] {
+	margin: 0;
+	flex-shrink: 0;
+	accent-color: var(--mqs-accent);
+}
+
+.mqs-modal-question-checkbox {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.mqs-modal-question-title {
+	flex: 1;
+	font-weight: 500;
+	font-size: 13px;
+	color: var(--mqs-text);
+}
+
+.mqs-modal-question-status {
+	font-size: 11px;
+	color: var(--mqs-text-muted);
+	background: var(--mqs-surface-alt);
+	padding: 3px 10px;
+	border-radius: 9999px;
+	font-weight: 500;
+	border: 1px solid var(--mqs-border);
+}
+
+.mqs-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 16px 24px;
+	border-top: 1px solid var(--mqs-border);
+	background: var(--mqs-surface-alt);
+}
+
+/* Questions list empty state */
+.mqs-questions-list.is-empty {
+	display: none;
+}
+
+/* ==========================================================================
+   Color Preset Selector
+   ========================================================================== */
+
+.mqs-preset-selector {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+	gap: 10px;
+}
+
+.mqs-preset-option {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 10px 8px 8px;
+	border: 2px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.mqs-preset-option:hover {
+	border-color: var(--mqs-border-hover);
+	background: var(--mqs-surface-alt);
+}
+
+.mqs-preset-option input[type="radio"] {
+	display: none;
+}
+
+.mqs-preset-option:has(input[type="radio"]:checked) {
+	border-color: var(--mqs-accent);
+	background: var(--mqs-accent-light);
+}
+
+.mqs-preset-option input[type="radio"]:checked ~ .mqs-preset-label {
+	color: var(--mqs-accent);
+	font-weight: 600;
+}
+
+.mqs-preset-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	width: 72px;
+	height: 52px;
+	padding: 6px;
+	border: 1px solid;
+	border-radius: 4px;
+	margin-bottom: 6px;
+}
+
+.mqs-preset-text {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.mqs-preset-bar {
+	width: 80%;
+	height: 4px;
+	border-radius: 2px;
+}
+
+.mqs-preset-btn {
+	font-size: 8px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 3px;
+	line-height: 1.2;
+}
+
+.mqs-preset-label {
+	font-size: 11px;
+	color: var(--mqs-text-secondary);
+	text-align: center;
+	line-height: 1.3;
+}
+
+/* Advanced Toggle */
+.mqs-advanced-toggle {
+	background: none;
+	border: none;
+	color: var(--mqs-text-secondary);
+	cursor: pointer;
+	font-size: 13px;
+	padding: 4px 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.mqs-advanced-toggle:hover {
+	color: var(--mqs-accent);
+}
+
+.mqs-toggle-arrow {
+	transition: transform 0.2s ease;
+}
+
+.mqs-advanced-toggle.is-open .mqs-toggle-arrow {
+	transform: rotate(180deg);
+}
+
+.mqs-advanced-colors {
+	border-top: 1px solid var(--mqs-border);
+	padding-top: 16px;
+}
+
+/* ==========================================================================
+   Icon Selector
+   ========================================================================== */
+
+.mqs-icon-selector {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+	gap: 10px;
+}
+
+.mqs-icon-option {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 14px 8px 10px;
+	border: 2px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.mqs-icon-option:hover {
+	border-color: var(--mqs-border-hover);
+	background: var(--mqs-surface-alt);
+}
+
+.mqs-icon-option input[type="radio"] {
+	display: none;
+}
+
+.mqs-icon-option input[type="radio"]:checked + .mqs-icon-preview {
+	color: var(--mqs-accent);
+}
+
+.mqs-icon-option input[type="radio"]:checked ~ .mqs-icon-label {
+	color: var(--mqs-accent);
+	font-weight: 600;
+}
+
+.mqs-icon-option:has(input[type="radio"]:checked) {
+	border-color: var(--mqs-accent);
+	background: var(--mqs-accent-light);
+}
+
+.mqs-icon-preview {
+	width: 28px;
+	height: 28px;
+	margin-bottom: 8px;
+	color: var(--mqs-text-secondary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mqs-icon-preview svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* "None" icon option - show placeholder */
+.mqs-icon-option input[value="none"] + .mqs-icon-preview::after {
+	content: "\2014";
+	font-size: 18px;
+	color: var(--mqs-text-muted);
+}
+
+.mqs-icon-label {
+	font-size: 11px;
+	color: var(--mqs-text-secondary);
+	text-align: center;
+	line-height: 1.3;
+}
+
+/* ==========================================================================
+   Linked Sets List
+   ========================================================================== */
+
+.mqs-linked-sets-list {
+	margin: 0;
+}
+
+/* ==========================================================================
+   List Table Shortcode Column
+   ========================================================================== */
+
+.mqs-shortcode-text {
+	display: inline-block;
+	padding: 3px 8px;
+	background: #f1f5f9;
+	border-radius: 4px;
+	font-size: 12px;
+	font-family: 'SF Mono', 'Fira Code', monospace;
+	vertical-align: middle;
+	color: #475569;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media screen and (max-width: 782px) {
+	.mqs-tab-nav {
+		flex-wrap: wrap;
+	}
+
+	.mqs-field {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.mqs-field-label {
+		padding-top: 0;
+	}
+
+	.mqs-grid-columns {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.mqs-preset-selector {
+		grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+		gap: 8px;
+	}
+
+	.mqs-preset-option {
+		padding: 8px 6px 6px;
+	}
+
+	.mqs-preset-card {
+		width: 60px;
+		height: 44px;
+	}
+
+	.mqs-icon-selector {
+		grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+		gap: 8px;
+	}
+
+	.mqs-icon-option {
+		padding: 10px 6px 8px;
+	}
+
+	.mqs-settings-tabs .regular-text {
+		max-width: 100%;
+	}
+}
+
+/* Content References Meta Box */
+.mqs-content-refs-table {
+	margin-top: 8px;
+}
+
+.mqs-content-refs-table th,
+.mqs-content-refs-table td {
+	padding: 8px 10px;
+}
+
+.mqs-broken-ref {
+	color: #d63638;
+	font-style: italic;
+}
+
+.mqs-broken-ref-warning {
+	color: #d63638;
+	margin: 4px 0 8px;
+}
+
+.mqs-status-warning {
+	color: #d63638;
+	font-weight: 600;
+}
+
+.mqs-status-ok {
+	color: #00a32a;
+}
+
+.mqs-choice-usage-list {
+	margin: 8px 0 0 16px;
+}
+
+.mqs-choice-usage-list li {
+	margin-bottom: 4px;
+}
+
+
+/* ============================================================
+ * Usage locator meta box
+ * ========================================================== */
+
+.mqs-usage-loading,
+.mqs-usage-empty,
+.mqs-usage-error {
+	margin: 4px 0;
+	color: var(--mqs-text-secondary);
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+}
+
+.mqs-usage-error {
+	color: var(--mqs-danger-hover);
+}
+
+.mqs-usage-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-height: 320px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.mqs-usage-item {
+	padding: 8px 0;
+	border-bottom: 1px solid var(--mqs-border);
+}
+
+.mqs-usage-item:last-child {
+	border-bottom: 0;
+}
+
+.mqs-usage-title {
+	display: block;
+	font-weight: 600;
+	color: var(--mqs-text);
+	text-decoration: none;
+	line-height: 1.4;
+	word-break: break-word;
+}
+
+.mqs-usage-title:hover,
+.mqs-usage-title:focus {
+	color: var(--mqs-accent-hover);
+	text-decoration: underline;
+}
+
+.mqs-usage-slug {
+	margin-top: 2px;
+	font-size: 11px;
+	color: var(--mqs-text-muted);
+	font-family: Consolas, Monaco, "Courier New", monospace;
+	word-break: break-all;
+}
+
+.mqs-usage-meta {
+	margin-top: 4px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	font-size: 11px;
+	color: var(--mqs-text-muted);
+}
+
+.mqs-usage-badge {
+	display: inline-block;
+	padding: 1px 6px;
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	border: 1px solid transparent;
+}
+
+/* Shortcode: soft amber */
+.mqs-usage-badge--shortcode {
+	background: #fffbeb;
+	color: #a16207;
+	border-color: #fef3c7;
+}
+
+/* Block: soft indigo */
+.mqs-usage-badge--block {
+	background: #f5f3ff;
+	color: #6366f1;
+	border-color: #e0e7ff;
+}
+
+/* Both: soft teal */
+.mqs-usage-badge--both {
+	background: #f0fdfa;
+	color: #0d9488;
+	border-color: #ccfbf1;
+}
+
+.mqs-usage-note {
+	margin: 10px 0 0;
+	font-size: 11px;
+	color: var(--mqs-text-muted);
+	line-height: 1.5;
+}
+
+/* ==========================================================================
+   Settings Page (plg_mqs_settings)
+   ========================================================================== */
+
+.mqs-settings-page {
+	max-width: 880px;
+}
+
+.mqs-settings-heading {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--mqs-text);
+	margin: 0 0 20px;
+	padding: 0;
+	line-height: 1.3;
+}
+
+.mqs-settings-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.mqs-settings-section {
+	background: var(--mqs-surface);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	padding: 20px 24px;
+	box-shadow: var(--mqs-shadow-sm);
+}
+
+.mqs-settings-section + .mqs-settings-section {
+	margin-top: 0;
+}
+
+.mqs-settings-section-title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--mqs-text);
+	line-height: 1.4;
+}
+
+.mqs-settings-section-intro {
+	color: var(--mqs-text-secondary);
+	font-size: 13px;
+	line-height: 1.6;
+	margin-bottom: 4px;
+}
+
+.mqs-settings-section-intro p {
+	margin: 0 0 6px;
+}
+
+.mqs-settings-section-intro p:last-child {
+	margin-bottom: 0;
+}
+
+.mqs-settings-section .mqs-fields {
+	margin-top: 8px;
+}
+
+.mqs-settings-section .mqs-field {
+	grid-template-columns: 200px 1fr;
+}
+
+/* Description blocks within fields */
+.mqs-settings-page .mqs-field-control p.description {
+	margin: 6px 0 0;
+	color: var(--mqs-text-muted);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.mqs-settings-page .mqs-field-control p.description + p.description {
+	margin-top: 4px;
+}
+
+.mqs-settings-page .mqs-field-control label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--mqs-text);
+	cursor: pointer;
+}
+
+.mqs-settings-page .mqs-field-control input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+}
+
+/* Actions row */
+.mqs-settings-actions {
+	margin-top: 8px;
+	padding: 0;
+}
+
+.mqs-settings-actions .button-primary {
+	padding: 8px 22px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+}
+
+@media (max-width: 782px) {
+	.mqs-settings-section {
+		padding: 16px;
+	}
+
+	.mqs-settings-section .mqs-field {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.mqs-settings-section .mqs-field-label {
+		padding-top: 0;
+	}
+}
+
+/* ==========================================================================
+   Result views card (question set edit screen, "Analytics" box)
+   Same look as the hero cards of the Pro edition's analytics.
+   ========================================================================== */
+
+.mqs-hero-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.mqs-hero-card {
+	background: var(--mqs-surface-alt);
+	border: 1px solid var(--mqs-border);
+	border-radius: var(--mqs-radius);
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mqs-hero-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--mqs-text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.mqs-hero-value {
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: inherit;
+}
+
+.mqs-hero-sub {
+	font-size: 11px;
+	color: var(--mqs-text-muted);
+	margin-top: 2px;
+}
+
+@media screen and (max-width: 1280px) {
+	.mqs-hero-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.mqs-hero-grid {
+		grid-template-columns: 1fr;
+	}
+}
